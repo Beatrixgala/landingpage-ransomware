@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awareness Ransomware - Edukasi Keamanan Siber</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variabel CSS untuk tema konsisten */
+        :root {
+            --primary: #4361ee;
+            --primary-light: #4895ef;
+            --secondary: #3f37c9;
+            --accent: #f72585;
+            --accent-light: #ff5da2;
+            --light: #f8f9fa;
+            --dark: #121212;
+            --dark-card: #1e1e1e;
+            --dark-section: #2d2d2d;
+            --text: #e9ecef;
+            --text-light: #adb5bd;
+            --success: #4cc9f0;
+            --warning: #ff9e00;
+            --danger: #ff375f;
+            --transition: all 0.3s ease;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --radius: 16px;
+        }
+
+        /* Reset dan Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(18, 18, 18, 0.95);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            box-shadow: 0 4px 15px rgba(247, 37, 133, 0.3);
+        }
+
+        .btn-accent:hover {
+            background: var(--accent-light);
+            box-shadow: 0 8px 20px rgba(247, 37, 133, 0.4);
+        }
+
+        /* Header Styles - HOMEPAGE */
+        header {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.9) 0%, rgba(58, 12, 163, 0.9) 100%);
+            color: white;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .header-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat,
+                radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(72, 149, 239, 0.2) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            text-align: center;
+            margin: 0 auto;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-title {
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .header-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .stats-highlight {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-highlight {
+            text-align: center;
+        }
+
+        .stat-highlight-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .stat-highlight-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-light);
+        }
+
+        /* Deskripsi Section - APA ITU RANSOMWARE */
+        .deskripsi {
+            background: var(--dark-section);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .deskripsi::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(67, 97, 238, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(247, 37, 133, 0.05) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .deskripsi-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .deskripsi-text h2 {
+            margin-bottom: 20px;
+        }
+
+        .deskripsi-visual {
+            text-align: center;
+        }
+
+        .visual-card {
+            background: var(--dark-card);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .visual-icon {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        /* Dampak Section */
+        .dampak {
+            background: var(--dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dampak::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 70% 30%, rgba(247, 37, 133, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 30% 70%, rgba(76, 201, 240, 0.05) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .dampak-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dampak-card {
+            background: var(--dark-card);
+            border-radius: var(--radius);
+            padding: 40px 30px;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .dampak-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            border-color: rgba(255, 55, 95, 0.3);
+        }
+
+        .dampak-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(255, 55, 95, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: var(--danger);
+            border: 2px solid rgba(255, 55, 95, 0.3);
+        }
+
+        .dampak-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+
+        /* Studi Kasus Section */
+        .studi-kasus {
+            background: var(--dark-section);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .studi-kasus::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 40% 40%, rgba(76, 201, 240, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 60% 60%, rgba(67, 97, 238, 0.05) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .kasus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .kasus-card {
+            background: var(--dark-card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .kasus-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .kasus-header {
+            padding: 25px 25px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .kasus-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .kasus-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .kasus-meta {
+            display: flex;
+            gap: 15px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .kasus-body {
+            padding: 20px 25px;
+        }
+
+        .kasus-body p {
+            margin-bottom: 15px;
+        }
+
+        .kasus-impact {
+            background: rgba(255, 55, 95, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid var(--danger);
+        }
+
+        .kasus-impact h4 {
+            color: var(--danger);
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        /* Tips Section */
+        .tips {
+            background: var(--dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tips::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 80% 20%, rgba(247, 37, 133, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(67, 97, 238, 0.05) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tips-card {
+            background: var(--dark-card);
+            border-radius: var(--radius);
+            padding: 40px 30px;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tips-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            border-color: rgba(76, 201, 240, 0.3);
+        }
+
+        .tips-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(76, 201, 240, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: var(--success);
+            border: 2px solid rgba(76, 201, 240, 0.3);
+        }
+
+        .tips-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #3a0ca3 0%, #4361ee 100%);
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .cta p {
+            margin-bottom: 40px;
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .header-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            section {
+                padding: 70px 0;
+            }
+            
+            .deskripsi-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .header-content {
+                padding: 30px 20px;
+            }
+            
+            .stats-highlight {
+                gap: 20px;
+            }
+            
+            .stat-highlight-number {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-shield-alt"></i>
+                CyberAware
+            </a>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#deskripsi">Apa Itu Ransomware</a>
+                <a href="#dampak">Dampak</a>
+                <a href="#studi-kasus">Studi Kasus</a>
+                <a href="#tips">Tips Keamanan</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header - HOMEPAGE -->
+    <header id="home">
+        <div class="header-bg"></div>
+        <div class="container">
+            <div class="header-content">
+                <div class="header-badge">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Ancaman Siber Nyata
+                </div>
+                <h1 class="header-title">RANSOMWARE Mengancam Data Anda</h1>
+                <p class="header-subtitle">Setiap 11 detik, sebuah bisnis menjadi korban ransomware. Jangan biarkan organisasi Anda menjadi statistik berikutnya.</p>
+                <div class="header-actions">
+                    <a href="#deskripsi" class="btn btn-accent">
+                        <i class="fas fa-play-circle"></i>
+                        Pelajari Sekarang
+                    </a>
+                    <a href="#tips" class="btn btn-outline">
+                        <i class="fas fa-shield-virus"></i>
+                        Lindungi Diri
+                    </a>
+                </div>
+                <div class="stats-highlight">
+                    <div class="stat-highlight">
+                        <div class="stat-highlight-number">68%</div>
+                        <div class="stat-highlight-label">Perusahaan Global Terdampak</div>
+                    </div>
+                    <div class="stat-highlight">
+                        <div class="stat-highlight-number">$1.85M</div>
+                        <div class="stat-highlight-label">Rata-rata Kerugian</div>
+                    </div>
+                    <div class="stat-highlight">
+                        <div class="stat-highlight-number">20 detik</div>
+                        <div class="stat-highlight-label">Waktu Infeksi</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Deskripsi Section - APA ITU RANSOMWARE -->
+    <section id="deskripsi" class="deskripsi">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Apa Itu Ransomware?</h2>
+                <p class="section-subtitle">Memahami ancaman digital yang bisa melumpuhkan operasional bisnis dalam hitungan menit</p>
+            </div>
+            
+            <div class="deskripsi-content">
+                <div class="deskripsi-text">
+                    <h2>Gembok Digital yang Mematikan</h2>
+                    <p>Ransomware adalah jenis malware yang dirancang untuk mengunci atau mengenkripsi file korban, kemudian meminta tebusan (ransom) untuk membukanya kembali.</p>
+                    <p>Serangan ini bekerja seperti penjahat digital yang menyandera data penting Anda - dokumen, foto, database, dan file vital lainnya - hingga Anda membayar tebusan yang diminta.</p>
+                    <p>Yang membuat ransomware sangat berbahaya adalah kemampuannya untuk menyebar cepat melalui jaringan, menginfeksi seluruh sistem dalam waktu singkat, dan mengenkripsi data dengan algoritma yang hampir mustahil dipecahkan tanpa kunci dekripsi.</p>
+                    <div style="margin-top: 30px;">
+                        <a href="#dampak" class="btn">
+                            <i class="fas fa-arrow-right"></i>
+                            Pelajari Dampaknya
+                        </a>
+                    </div>
+                </div>
+                <div class="deskripsi-visual">
+                    <div class="visual-card">
+                        <div class="visual-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h3>Mekanisme Kerja</h3>
+                        <p>Infeksi → Enkripsi → Permintaan Tebusan → Pembayaran atau Kehilangan Data</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dampak Section -->
+    <section id="dampak" class="dampak">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Dampak Serangan Ransomware</h2>
+                <p class="section-subtitle">Kerugian yang ditimbulkan tidak hanya finansial, tetapi juga operasional dan reputasi</p>
+            </div>
+            
+            <div class="dampak-grid">
+                <div class="dampak-card fade-in">
+                    <div class="dampak-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h3>Kerugian Finansial Langsung</h3>
+                    <p>Biaya tebusan berkisar dari ribuan hingga jutaan dolar, ditambah biaya pemulihan sistem dan downtime operasional.</p>
+                </div>
+                
+                <div class="dampak-card fade-in">
+                    <div class="dampak-icon">
+                        <i class="fas fa-business-time"></i>
+                    </div>
+                    <h3>Gangguan Operasional</h3>
+                    <p>Sistem yang terkunci dapat menghentikan operasional bisnis selama berhari-hari bahkan berminggu-minggu.</p>
+                </div>
+                
+                <div class="dampak-card fade-in">
+                    <div class="dampak-icon">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <h3>Kebocoran Data Sensitif</h3>
+                    <p>Data pelanggan, rahasia dagang, dan informasi sensitif dapat dicuri dan diperjualbelikan di dark web.</p>
+                </div>
+                
+                <div class="dampak-card fade-in">
+                    <div class="dampak-icon">
+                        <i class="fas fa-ban"></i>
+                    </div>
+                    <h3>Kerusakan Reputasi</h3>
+                    <p>Kepercayaan pelanggan dan mitra bisnis menurun drastis setelah terjadi kebocoran data.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Studi Kasus Section -->
+    <section id="studi-kasus" class="studi-kasus">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">DI BALIK BERITA: KISAH NYATA KORBANNYA</h2>
+                <p class="section-subtitle">Beberapa contoh serangan ransomware yang mengguncang dunia</p>
+            </div>
+            
+            <div class="kasus-grid">
+                <div class="kasus-card fade-in">
+                    <div class="kasus-header">
+                        <div class="kasus-badge">2021</div>
+                        <h3 class="kasus-title">Serangan Colonial Pipeline</h3>
+                        <div class="kasus-meta">
+                            <span><i class="fas fa-industry"></i> Energi</span>
+                            <span><i class="fas fa-dollar-sign"></i> $4.4M Tebusan</span>
+                        </div>
+                    </div>
+                    <div class="kasus-body">
+                        <p>Serangan ransomware terhadap Colonial Pipeline, salah satu operator pipa bahan bakar terbesar di AS, memaksa penghentian operasional selama 6 hari.</p>
+                        <p>Serangan ini menyebabkan kelangkaan bahan bakar di Pantai Timur AS dan memicu kepanikan pembelian.</p>
+                        <div class="kasus-impact">
+                            <h4>Dampak:</h4>
+                            <p>Pemerintah AS mengeluarkan status darurat, 45% pasokan bahan bakar Pantai Timur terganggu, perusahaan membayar tebusan $4.4 juta.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="kasus-card fade-in">
+                    <div class="kasus-header">
+                        <div class="kasus-badge">2017</div>
+                        <h3 class="kasus-title">WannaCry Global Attack</h3>
+                        <div class="kasus-meta">
+                            <span><i class="fas fa-globe"></i> Worldwide</span>
+                            <span><i class="fas fa-hospital"></i> Layanan Kesehatan</span>
+                        </div>
+                    </div>
+                    <div class="kasus-body">
+                        <p>Serangan ransomware WannaCry menginfeksi lebih dari 200,000 komputer di 150 negara dalam hitungan hari.</p>
+                        <p>Sistem layanan kesehatan NHS Inggris lumpuh, menyebabkan pembatalan ribuan janji medis dan operasi.</p>
+                        <div class="kasus-impact">
+                            <h4>Dampak:</h4>
+                            <p>Kerugian global diperkirakan mencapai $4 miliar, 19,000 janji medis dibatalkan di Inggris saja.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="kasus-card fade-in">
+                    <div class="kasus-header">
+                        <div class="kasus-badge">2023</div>
+                        <h3 class="kasus-title">Ransomware di Indonesia</h3>
+                        <div class="kasus-meta">
+                            <span><i class="fas fa-university"></i> Pendidikan</span>
+                            <span><i class="fas fa-database"></i> Data Siswa</span>
+                        </div>
+                    </div>
+                    <div class="kasus-body">
+                        <p>Beberapa universitas dan sekolah di Indonesia menjadi target serangan ransomware yang mengunci data akademik dan administratif.</p>
+                        <p>Data nilai, transkrip, dan informasi siswa disandera dengan permintaan tebusan dalam cryptocurrency.</p>
+                        <div class="kasus-impact">
+                            <h4>Dampak:</h4>
+                            <p>Proses akademik terganggu, data penting terancam, dan institusi harus mengalokasikan dana tak terduga untuk pemulihan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section id="tips" class="tips">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Cara Melindungi Diri</h2>
+                <p class="section-subtitle">Langkah-langkah praktis untuk mencegah serangan ransomware</p>
+            </div>
+            
+            <div class="tips-grid">
+                <div class="tips-card fade-in">
+                    <div class="tips-icon">
+                        <i class="fas fa-save"></i>
+                    </div>
+                    <h3>Backup Rutin 3-2-1</h3>
+                    <p>Simpan 3 salinan data, di 2 media berbeda, dengan 1 salinan di lokasi terpisah. Lakukan backup secara berkala dan tes proses pemulihan.</p>
+                </div>
+                
+                <div class="tips-card fade-in">
+                    <div class="tips-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3>Update Terus Sistem</h3>
+                    <p>Selalu instal patch keamanan terbaru untuk sistem operasi dan aplikasi. Aktifkan update otomatis untuk memastikan perlindungan terkini.</p>
+                </div>
+                
+                <div class="tips-card fade-in">
+                    <div class="tips-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Waspada Email Phishing</h3>
+                    <p>Jangan klik tautan atau buka lampiran dari pengirim tidak dikenal. Verifikasi keaslian email sebelum mengambil tindakan.</p>
+                </div>
+                
+                <div class="tips-card fade-in">
+                    <div class="tips-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Gunakan Antivirus</h3>
+                    <p>Pasang software keamanan terpercaya dan aktifkan firewall. Lakukan scan berkala dan jangan nonaktifkan proteksi real-time.</p>
+                </div>
+                
+                <div class="tips-card fade-in">
+                    <div class="tips-icon">
+                        <i class="fas fa-user-lock"></i>
+                    </div>
+                    <h3>Privilege Management</h3>
+                    <p>Batasi hak akses pengguna sesuai kebutuhan. Jangan berikan akses administrator kecuali benar-benar diperlukan.</p>
+                </div>
+                
+                <div class="tips-card fade-in">
+                    <div class="tips-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Edukasi Karyawan</h3>
+                    <p>Lakukan pelatihan kesadaran keamanan secara berkala. Karyawan adalah garis pertahanan pertama terhadap serangan siber.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>CyberAware</h3>
+                    <p>Platform edukasi untuk meningkatkan kesadaran masyarakat tentang ancaman siber dan cara melindungi diri.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Navigasi Cepat</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#deskripsi"><i class="fas fa-chevron-right"></i> Apa Itu Ransomware</a></li>
+                        <li><a href="#dampak"><i class="fas fa-chevron-right"></i> Dampak</a></li>
+                        <li><a href="#studi-kasus"><i class="fas fa-chevron-right"></i> Kasus Nyata</a></li>
+                        <li><a href="#tips"><i class="fas fa-chevron-right"></i> Tips Keamanan</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Kontak</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-envelope"></i> info@cyberaware.id</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> +62 21 1234 5678</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Nusa Tenggara Timur, Indonesia</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; CyberAware. Semua hak dilindungi. | Dibuat untuk tujuan edukasi keamanan siber</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling untuk anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // FAQ Toggle untuk studi kasus (jika ada)
+        const faqItems = document.querySelectorAll('.kasus-card');
+        
+        faqItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // Close all other items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+
+        // Navbar background change on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(18, 18, 18, 0.98)';
+            } else {
+                nav.style.background = 'rgba(18, 18, 18, 0.95)';
+            }
+        });
+    </script>
+</body>
+</html>
